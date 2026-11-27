@@ -28,4 +28,14 @@ class Event extends Model
         }
         return 'Encerrado';
     }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function venue()
+    {
+        return $this->belongsTo(Venue::class);
+    }
 }
