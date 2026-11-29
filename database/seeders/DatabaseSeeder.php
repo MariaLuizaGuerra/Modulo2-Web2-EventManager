@@ -10,7 +10,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create(['name' => 'Administrador', 'email' => 'admin@teste.com', 'is_admin' => true]);
+        User::factory()->create(['name' => 'Administrador Mestre', 'email' => 'master@teste.com', 'role' => 'master']);
+        User::factory()->create(['name' => 'Administrador', 'email' => 'admin@teste.com', 'role' => 'admin']);
         User::factory()->create(['name' => 'Participante', 'email' => 'user@teste.com']);
 
         Event::create(['title' => 'Semana de Tecnologia IFPR', 'description' => 'Palestras, minicursos e apresentação de trabalhos sobre desenvolvimento web, mobile e dados.', 'date' => now()->addDays(20)]);

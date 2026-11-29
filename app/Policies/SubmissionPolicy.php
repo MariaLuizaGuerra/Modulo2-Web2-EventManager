@@ -9,7 +9,7 @@ class SubmissionPolicy
 {
     private function owns(User $user, Submission $submission): bool
     {
-        return $user->is_admin || $user->id === $submission->user_id;
+        return $user->isAdmin() || $user->id === $submission->user_id;
     }
 
     public function view(User $user, Submission $submission): bool

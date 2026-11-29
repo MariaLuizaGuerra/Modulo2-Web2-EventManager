@@ -3,6 +3,7 @@
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\UserController;
 use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
@@ -34,5 +35,11 @@ Route::middleware('auth')->group(function () {
 
 Route::get('events', [EventController::class, 'index'])->name('events.index');
 Route::get('events/{event}', [EventController::class, 'show'])->name('events.show');
+
+// Somente o Administrador Mestre (Gate manage-users)
+Route::middleware(['auth', 'can:manage-users'])->group(function () {
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::patch('users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
+});
 
 require __DIR__ . '/auth.php';

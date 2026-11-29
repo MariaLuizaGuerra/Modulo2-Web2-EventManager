@@ -3,7 +3,7 @@
     <div class="max-w-6xl mx-auto p-6">
         <x-flash />
         <div class="flex items-center justify-between mb-4">
-            <h1 class="text-xl font-bold">{{ auth()->user()->is_admin ? 'Todos os trabalhos' : 'Meus trabalhos' }}</h1>
+            <h1 class="text-xl font-bold">{{ auth()->user()->isAdmin() ? 'Todos os trabalhos' : 'Meus trabalhos' }}</h1>
             <a href="{{ route('submissions.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg">
                 <x-icon name="plus" /> Novo trabalho
             </a>

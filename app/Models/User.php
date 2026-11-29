@@ -17,6 +17,10 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const MASTER = 'master';
+    public const ADMIN = 'admin';
+    public const USER = 'user';
+
     /**
      * Get the attributes that should be cast.
      *
@@ -28,5 +32,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isMaster(): bool
+    {
+        return $this->role === self::MASTER;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ADMIN || $this->role === self::MASTER;
+    }
+
+    public function roleLabel(): string
+    {
+        if ($this->role === self::MASTER) {
+            return 'Administrador Mestre';
+        }
+        if ($this->role === self::ADMIN) {
+            return 'Administrador';
+        }
+        return 'Participante';
     }
 }

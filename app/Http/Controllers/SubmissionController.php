@@ -15,7 +15,7 @@ class SubmissionController extends Controller
     public function index()
     {
         $query = Submission::with('event', 'user');
-        if (!Auth::user()->is_admin) {
+        if (!Auth::user()->isAdmin()) {
             $query->where('user_id', Auth::id());
         }
         $submissions = $query->latest()->paginate(10);
@@ -66,7 +66,7 @@ class SubmissionController extends Controller
     public function trash()
     {
         $query = Submission::onlyTrashed()->with('event', 'user');
-        if (!Auth::user()->is_admin) {
+        if (!Auth::user()->isAdmin()) {
             $query->where('user_id', Auth::id());
         }
         $submissions = $query->get();

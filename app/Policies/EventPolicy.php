@@ -8,21 +8,21 @@ class EventPolicy
 {
     public function create(User $user): bool
     {
-        return $user->is_admin;
+        return $user->isAdmin();
     }
 
     public function update(User $user): bool
     {
-        return $user->is_admin;
+        return $user->isAdmin();
     }
 
     public function delete(User $user): bool
     {
-        return $user->is_admin;
+        return $user->isAdmin();
     }
 
     public function restore(User $user): bool
     {
-        return $user->is_admin;
+        return $user->isAdmin();
     }
 }
